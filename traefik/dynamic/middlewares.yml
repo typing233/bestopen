@@ -1,0 +1,24 @@
+http:
+  middlewares:
+    secure-headers:
+      headers:
+        contentTypeNosniff: true
+        browserXssFilter: true
+        referrerPolicy: "strict-origin-when-cross-origin"
+        # frameDeny is false to allow iframes for session embeds
+        customFrameOptionsValue: "SAMEORIGIN"
+
+    rate-limit-api:
+      rateLimit:
+        burst: 50
+        average: 20
+        period: "1m"
+
+    rate-limit-session:
+      rateLimit:
+        burst: 10
+        average: 5
+        period: "1m"
+
+    compress:
+      compress: {}
